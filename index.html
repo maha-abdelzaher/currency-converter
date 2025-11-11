@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="./style.css"/>
+  <title>Currency Converter</title>
+</head>
+<body>
+
+  <main class="container">
+    <img src="./logo.png" alt="Currency Converter Logo" class="logo"/>
+    <header class="header">
+      <h1>Currency Converter</h1>
+      
+    </header>
+
+    <!-- Shell card -->
+    <section class="card">
+      <!-- FROM card (left) -->
+      <div class="card-from">
+        <label class="label">From</label>
+        <div class="select-shell">
+          <select id="from">
+            <option value="" disabled selected>Select currency</option>
+          </select>
+        </div>
+
+        <input type="text" id="amount" placeholder="0.00" inputmode="decimal"/>
+      </div>
+
+      <!-- Mid connector with circular swap -->
+      <div class="mid-bridge">
+        <button type="button" class="swap" id="swap" aria-label="Swap">
+          ⇄
+        </button>
+      </div>
+
+      <!-- TO card (right) -->
+      <div class="card-to">
+        <label class="label to">To</label>
+        <div class="select-shell">
+          <select id="to">
+            <option value="" disabled selected>Select currency</option>
+          </select>
+        </div>
+        <p id="result"></p>
+      </div>
+
+      <!-- CTA -->
+      <button id="convert">Convert</button>
+
+      <!-- Result row -->
+      <!-- <div id="output" class="result-row">
+        <div id="spinner"></div>
+        
+      </div> -->
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

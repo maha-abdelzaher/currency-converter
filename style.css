@@ -1,0 +1,239 @@
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* ========== THEME VARIABLES ========== */
+:root {
+  --bg-gradient: linear-gradient(180deg, #0d0f24, #151832);
+  --card-bg: rgba(30, 32, 60, 0.9);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text: #e9ecff;
+  --muted: #7a7ea5;
+  --accent: #00b4ff;
+  --accent-2: #00e0ff;
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --swap-bg: #1e213f;
+}
+
+/* ========== RESET & BASE ========== */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--bg-gradient);
+}
+
+/* ========== CONTAINER ========== */
+.container {
+  width: min(90vw, 520px);
+  padding: 34px;
+  border-radius: 26px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* ========== HEADER ========== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 35px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: 0.4px;
+}
+
+.logo {
+  display: block;
+  margin: 0 auto 20px auto;
+  width: 100px;
+  height: 100px;
+}
+
+/* ========== CARD SECTIONS ========== */
+.card-from, .card-to {
+  background: var(--input-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Labels */
+.label {
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Select Inputs */
+.select-shell {
+  background: transparent;
+  border: none;
+  padding: 10px 0;
+}
+
+select {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.3px;
+  cursor: pointer;
+}
+
+/* Amount Input */
+#amount {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 42px;
+  line-height: 1;
+  font-weight: 800;
+  color: var(--accent);
+  padding: 14px 6px 2px 6px;
+}
+
+/* ========== SWAP BUTTON ========== */
+.mid-bridge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: right;
+  padding: 8px;
+}
+
+.swap {
+  position: absolute;
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  border: 10px solid var(--swap-bg);
+  background: #12142b;
+  color: var(--accent);
+  font-size: 22px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.25s ease;
+  /* box-shadow:
+    0 0 18px rgba(0, 224, 255, 0.15),
+    inset 0 6px 12px rgba(0, 180, 255, 0.1); */
+}
+
+.swap:hover {
+  box-shadow:
+    0 0 25px rgba(0, 224, 255, 0.15),
+    inset 0 8px 16px rgba(0, 180, 255, 0.10);
+}
+
+.swap:active {
+  transform: scale(0.96);
+}
+
+/* ========== BUTTON ========== */
+#convert {
+  border: none;
+  border-radius: 12px;
+  padding: 16px 38px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.2s ease;
+  margin: 28px auto 0;
+  display: block;
+}
+
+#convert:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+#convert:active {
+  transform: translateY(0);
+  filter: brightness(0.95);
+}
+
+/* ========== RESULT AREA ========== */
+.result-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  margin-top: 20px;
+  justify-content: center;
+}
+
+#result {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+
+#result.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+@media (max-width: 600px) {
+    .header h1 {
+      font-size: 22px;
+    }
+  
+    .container {
+      padding: 24px;
+    }
+  
+    #amount {
+      font-size: 32px;
+    }
+  
+    .swap {
+      width: 60px;
+      height: 60px;
+      border-width: 8px;
+      font-size: 18px;
+    }
+  
+    #convert {
+      padding: 14px 28px;
+      font-size: 15px;
+    }
+  }
